@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: astrodata-chart-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn chart_api:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: WP_ORIGIN
+        value: https://yourwordpresssite.com
+      - key: API_KEY
+        value: change-this-to-a-secret-key
+      - key: DEBUG
+        value: "false"
+    disk:
+      name: ephemeris-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

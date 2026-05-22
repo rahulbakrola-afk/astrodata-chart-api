@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/de421.bsp
+data/Deltat.data
+data/Deltat.preds
+*.env
